@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBot - Your Medical Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-icon">🏥</div>
+            <div class="header-text">
+                <h1>MediBot</h1>
+                <p>Your 24/7 Medical Assistant</p>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <p>Hello! I'm MediBot, your medical assistant. How can I help you today? You can ask me about symptoms, medications, general health advice, or any medical concerns you may have.</p>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="quick-action-btn" onclick="sendQuickMessage('What are the symptoms of flu?')">Flu Symptoms</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('How to manage headaches?')">Headache Relief</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('Tell me about diabetes')">Diabetes Info</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('First aid for burns')">First Aid</button>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            ⚠️ This is an AI assistant for informational purposes only. Always consult with a healthcare professional for medical advice.
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your medical question here..."
+                    autocomplete="off"
+                />
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
